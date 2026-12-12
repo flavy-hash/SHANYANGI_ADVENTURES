@@ -86,7 +86,7 @@ class ReviewsSectionTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertDontSee('Read More Reviews')
-            ->assertSee('images/tripadvisor.png', false)
+            ->assertSee('images/tripadvisor-logo.png', false)
             ->assertSee('https://g.page/r/example', false);
     }
 
@@ -154,5 +154,13 @@ class ReviewsSectionTest extends TestCase
             ->assertDontSee('Guest 2')
             ->assertSee('Read All 5 Reviews')
             ->assertSee(route('reviews'), false);
+    }
+
+    public function test_google_review_link_goes_to_the_business_profile(): void
+    {
+        $this->assertSame('https://g.page/r/CfRNGHlvN_MCEBM/review', config('reviews.google_reviews_url'));
+
+        $this->get('/')->assertSee('href="https://g.page/r/CfRNGHlvN_MCEBM/review"', false);
+        $this->get('/reviews')->assertSee('Review us on Google');
     }
 }

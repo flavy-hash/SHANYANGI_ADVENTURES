@@ -42,13 +42,10 @@ return [
     'live_chat' => (bool) env('SITE_LIVE_CHAT', true),
 
     // Footer partner / affiliation logos (files in public/images). 'url' is optional:
-    // set it to link a logo, e.g. to your SafariBookings profile.
+    // set it to link a logo to that organisation's page about you.
     'partners' => [
-        ['name' => 'SafariBookings', 'logo' => 'images/s-b-logo_pdf.webp', 'url' => env('SITE_SAFARIBOOKINGS_URL')],
         ['name' => 'Tanzania National Parks', 'logo' => 'images/taifa-logo.webp', 'url' => null],
         ['name' => 'Tanzania Tourist Board', 'logo' => 'images/TTB-Logo.webp', 'url' => null],
-        ['name' => 'Tanzania Association of Tour Operators (TATO)', 'logo' => 'images/Logo-TATO-Tanzania-Association-of-Tour-Operators-tr.webp', 'url' => null],
-        ['name' => 'African Travel & Tourism Association (ATTA)', 'logo' => 'images/atta-logo.webp', 'url' => null],
     ],
 
     // "We accept" row in the footer (image in public/images). Set to null to hide it.

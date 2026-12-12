@@ -48,7 +48,7 @@ export const renderRouteMap = (element) => {
 
     // Route line: a light casing under the dark line keeps it readable on any background.
     L.polyline(points, { color: '#ffffff', weight: 6, opacity: 0.7 }).addTo(map);
-    L.polyline(points, { color: '#23331f', weight: 2.5, opacity: 0.9 }).addTo(map);
+    L.polyline(points, { color: '#3a2307', weight: 2.5, opacity: 0.9 }).addTo(map);
 
     const markers = stops.map((stop) => L.marker([stop.lat, stop.lng], { icon: pin(stop), title: `${stop.label}: ${stop.name}`, keyboard: true, riseOnHover: true })
         .bindTooltip(escapeHtml(stop.name), { direction: 'bottom', offset: [0, 14], className: 'tm-map-tooltip' })
