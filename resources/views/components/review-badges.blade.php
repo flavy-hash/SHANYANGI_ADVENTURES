@@ -10,7 +10,7 @@
 <div {{ $attributes->class('tm-review-badges') }}>
     <a href="{{ $tripadvisorUrl ?: $fallback }}" class="tm-review-badge"
        @if ($tripadvisorUrl) target="_blank" rel="noopener" @endif>
-        <img src="{{ asset('images/tripadvisor.png') }}" alt="Tripadvisor Travelers' Choice" class="tm-review-badge-tripadvisor" loading="lazy" decoding="async" draggable="false">
+        <img src="{{ asset('images/tripadvisor-logo.png') }}" alt="Tripadvisor" width="738" height="462" class="tm-review-badge-tripadvisor" loading="lazy" decoding="async" draggable="false">
         <span class="tm-review-badge-link">Read our reviews on Tripadvisor {!! $external !!}</span>
     </a>
 
