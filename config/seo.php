@@ -25,10 +25,10 @@ return [
 
     // Shared link preview (Facebook, WhatsApp, X…) when a page has no public photo of its own.
     // Must be a public file: protected media links only work inside a visitor's session.
-    'default_image' => 'images/shanyangi.jpeg',
+    'default_image' => 'images/share/shanyangi-share.jpg',
 
     // Business logo in structured data (square or wide, public file).
-    'logo' => 'images/logo/shanyangi-logo.png',
+    'logo' => 'images/logo/shanyangi-badge.png',
 
     // ISO code for prices in structured data (config('packages.currency') is the symbol shown).
     'currency' => env('SEO_CURRENCY', 'USD'),
