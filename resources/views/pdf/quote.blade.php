@@ -7,7 +7,7 @@
     $items = $quote->items ?? [];
     $nights = $quote->travel_start && $quote->travel_end ? $quote->travel_start->diffInDays($quote->travel_end) : null;
 
-    // Logo (resources/pdf/logo.png, from public/images/shanyangi.jpeg), embedded so the PDF needs no web request.
+    // Logo (resources/pdf/logo.png, the round badge from public/images/shanyangilogo.jpeg), embedded so the PDF needs no web request.
     $logo = 'data:image/png;base64,'.base64_encode(file_get_contents(resource_path('pdf/logo.png')));
 
     // Bank accounts from Admin → Site settings → Bank details (App\Support\BankDetails).
@@ -24,26 +24,26 @@
         body { font-family: "DejaVu Sans", sans-serif; font-size: 10.5px; color: #2b3329; line-height: 1.5; }
         h1, h2, h3, p { margin: 0; }
         table { width: 100%; border-collapse: collapse; }
-        .muted { color: #6b7468; }
-        .green { color: #395643; }
+        .muted { color: #7a6754; }
+        .green { color: #6a4211; }
 
         .header td { vertical-align: top; }
         .company { font-size: 9.5px; line-height: 1.55; margin-top: 6px; }
-        .doc-title { font-size: 22px; font-weight: bold; color: #23331f; text-align: right; letter-spacing: 1px; }
+        .doc-title { font-size: 22px; font-weight: bold; color: #3a2307; text-align: right; letter-spacing: 1px; }
         .meta { margin-top: 6px; }
         .meta td { text-align: right; padding: 1px 0; font-size: 10px; }
-        .meta td.label { color: #6b7468; padding-right: 10px; }
-        .rule { height: 3px; background: #395643; margin: 16px 0 18px; }
+        .meta td.label { color: #7a6754; padding-right: 10px; }
+        .rule { height: 3px; background: #6a4211; margin: 16px 0 18px; }
 
-        .boxes td.box { width: 50%; vertical-align: top; background: #f6f1e7; border-radius: 6px; padding: 12px 14px; }
+        .boxes td.box { width: 50%; vertical-align: top; background: #fcf8f0; border-radius: 6px; padding: 12px 14px; }
         .boxes td.gap { width: 14px; }
         .box-title { font-size: 8.5px; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: #9a5f1e; margin-bottom: 6px; }
         .kv td { padding: 2px 0; vertical-align: top; }
-        .kv td.k { color: #6b7468; width: 38%; }
-        .kv td.v { font-weight: bold; color: #23331f; }
+        .kv td.k { color: #7a6754; width: 38%; }
+        .kv td.v { font-weight: bold; color: #3a2307; }
 
         .items { margin-top: 20px; }
-        .items th { background: #23331f; color: #fff; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; text-align: left; padding: 8px 10px; }
+        .items th { background: #3a2307; color: #fff; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; text-align: left; padding: 8px 10px; }
         .items th.num, .items td.num { text-align: right; }
         .items td { padding: 9px 10px; border-bottom: 1px solid #e6dfcf; vertical-align: top; }
         .items tr.alt td { background: #fbf8f2; }
@@ -51,19 +51,19 @@
         .totals { width: 46%; margin-left: 54%; margin-top: 12px; }
         .totals td { padding: 5px 10px; }
         .totals td.num { text-align: right; }
-        .totals tr.grand td { background: #395643; color: #fff; font-size: 13px; font-weight: bold; padding: 10px; }
+        .totals tr.grand td { background: #6a4211; color: #fff; font-size: 13px; font-weight: bold; padding: 10px; }
 
         .notes { margin-top: 22px; padding: 12px 14px; border-left: 3px solid #b06e1f; background: #fbf8f2; }
-        .payment { margin-top: 18px; border: 1px solid #d9e1d3; border-radius: 6px; padding: 12px 14px; background: #f4f7f1; page-break-inside: avoid; }
-        .payment .box-title { color: #395643; }
+        .payment { margin-top: 18px; border: 1px solid #ecdcc0; border-radius: 6px; padding: 12px 14px; background: #fbf5ea; page-break-inside: avoid; }
+        .payment .box-title { color: #6a4211; }
         .bank td.account { vertical-align: top; padding: 4px 14px 4px 0; }
         .bank .kv td { padding: 1px 0; font-size: 9.5px; }
         .bank .kv td.k { width: 42%; }
         .payment-ref { margin-top: 8px; font-size: 9.5px; }
-        .payment-note { margin-top: 4px; font-size: 9px; color: #6b7468; }
-        .terms { margin-top: 18px; font-size: 9px; color: #6b7468; }
+        .payment-note { margin-top: 4px; font-size: 9px; color: #7a6754; }
+        .terms { margin-top: 18px; font-size: 9px; color: #7a6754; }
         .terms ol { margin: 4px 0 0; padding-left: 16px; }
-        .footer { position: fixed; bottom: -44px; left: 0; right: 0; font-size: 8.5px; color: #6b7468; text-align: center; border-top: 1px solid #e6dfcf; padding-top: 8px; }
+        .footer { position: fixed; bottom: -44px; left: 0; right: 0; font-size: 8.5px; color: #7a6754; text-align: center; border-top: 1px solid #e6dfcf; padding-top: 8px; }
     </style>
 </head>
 <body>
@@ -76,7 +76,7 @@
     <table class="header">
         <tr>
             <td style="width: 55%;">
-                <img src="{{ $logo }}" style="width: 190px; height: 67px;" alt="Shanyangi Adventures &amp; Safaris">
+                <img src="{{ $logo }}" style="width: 92px; height: 88px;" alt="Shanyangi Adventures &amp; Safaris">
                 <div class="company muted">
                     Tanzania safaris, Kilimanjaro climbs &amp; Zanzibar escapes<br>
                     @if ($site['address']){{ $site['address'] }}<br>@endif
