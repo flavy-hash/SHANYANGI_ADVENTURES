@@ -94,7 +94,7 @@ class SeoTest extends TestCase
 
         $this->assertSame('Shanyangi Adventures', $business['name']);
         $this->assertSame(self::MAIN.'/', $business['url']);
-        $this->assertSame(self::MAIN.'/images/logo/shanyangi-logo.png', $business['logo']);
+        $this->assertSame(self::MAIN.'/images/logo/shanyangi-badge.png', $business['logo']);
         $this->assertSame('+255 787 156 775', $business['telephone']);
         $this->assertSame('info@example.com', $business['email']);
         $this->assertSame('Arusha, Tanzania', $business['address']['streetAddress']);
@@ -137,8 +137,8 @@ class SeoTest extends TestCase
     public function test_protected_photos_fall_back_to_the_public_share_image(): void
     {
         // Protected media only opens inside a visitor's session, so crawlers get the default image.
-        $this->assertSame(self::MAIN.'/images/shanyangi.jpeg', Seo::image('seed/photo.jpg'));
-        $this->assertSame(self::MAIN.'/images/shanyangi.jpeg', Seo::image(null));
+        $this->assertSame(self::MAIN.'/images/share/shanyangi-share.jpg', Seo::image('seed/photo.jpg'));
+        $this->assertSame(self::MAIN.'/images/share/shanyangi-share.jpg', Seo::image(null));
         $this->assertSame('https://cdn.example.com/a.jpg', Seo::image('https://cdn.example.com/a.jpg'));
         $this->assertFileExists(public_path(config('seo.default_image')));
         $this->assertFileExists(public_path(config('seo.logo')));
