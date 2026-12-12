@@ -8,7 +8,7 @@
     .dark .sa-map-picker-hint strong { color: var(--gray-300); }
     .sa-map-picker-other { display: grid; place-items: center; width: 1.5rem !important; height: 1.5rem !important; margin: -0.75rem 0 0 -0.75rem !important; border-radius: 9999px; background: #7b8a72; color: #fff; font: 700 0.72rem/1 system-ui, sans-serif; border: 2px solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); }
     .sa-map-picker-pin { display: grid; place-items: center; width: 2rem !important; height: 2rem !important; margin: -2rem 0 0 -1rem !important; }
-    .sa-map-picker-pin span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 9999px 9999px 9999px 0; transform: rotate(-45deg); background: #23331f; border: 2px solid #fff; box-shadow: 0 4px 10px rgb(0 0 0 / 0.35); }
+    .sa-map-picker-pin span { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 9999px 9999px 9999px 0; transform: rotate(-45deg); background: #3a2307; border: 2px solid #fff; box-shadow: 0 4px 10px rgb(0 0 0 / 0.35); }
     .sa-map-picker-pin b { transform: rotate(45deg); color: #fff; font: 700 0.7rem/1 system-ui, sans-serif; }
 </style>
 <script>
