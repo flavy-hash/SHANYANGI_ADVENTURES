@@ -140,8 +140,11 @@ class SafariFiltersTest extends TestCase
     public function test_footer_shows_association_logos_and_payment_cards(): void
     {
         $this->get('/')
-            ->assertSee('Tanzania Association of Tour Operators (TATO)')
-            ->assertSee('African Travel &amp; Tourism Association (ATTA)', false)
+            ->assertSee('alt="Tanzania Tourist Board"', false)
+            ->assertSee('images/taifa-logo.webp', false)
+            ->assertDontSee('SafariBookings')
+            ->assertDontSee('(TATO)')
+            ->assertDontSee('(ATTA)')
             ->assertSee('We Accept')
             ->assertSee('images/payment-cards.webp', false);
     }
