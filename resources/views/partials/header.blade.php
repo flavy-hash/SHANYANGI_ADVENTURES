@@ -125,7 +125,7 @@
                         <div class="grid gap-1 p-2">
                             @foreach ($languages as $code => $name)
                                 <button type="button" class="tm-lang-option" data-lang="{{ $code }}" aria-pressed="{{ $code === $sourceLang ? 'true' : 'false' }}">
-                                    <span class="w-6 text-xs font-bold text-tm-green">{{ $langLabel($code) }}</span>
+                                    <span class="w-6 text-xs font-bold text-tm-brown">{{ $langLabel($code) }}</span>
                                     <span class="flex-1">{{ $name }}</span>
                                 </button>
                             @endforeach
@@ -202,7 +202,7 @@
                 <div class="mt-2 grid gap-1 rounded-2xl bg-white p-2 ring-1 ring-slate-900/10">
                     @foreach ($languages as $code => $name)
                         <button type="button" class="tm-lang-option" data-lang="{{ $code }}" aria-pressed="{{ $code === $sourceLang ? 'true' : 'false' }}">
-                            <span class="w-6 text-xs font-bold text-tm-green">{{ $langLabel($code) }}</span>
+                            <span class="w-6 text-xs font-bold text-tm-brown">{{ $langLabel($code) }}</span>
                             <span class="flex-1">{{ $name }}</span>
                         </button>
                     @endforeach
