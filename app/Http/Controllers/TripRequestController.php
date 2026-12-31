@@ -7,6 +7,7 @@ use App\Mail\TripRequestReceived;
 use App\Models\TripRequest;
 use App\Support\AdminAlerts;
 use App\Support\BookingEmails;
+use App\Support\Tracking;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -43,6 +44,13 @@ class TripRequestController extends Controller
             TripRequestResource::getUrl('view', ['record' => $tripRequest], panel: 'admin'),
             'heroicon-o-paper-airplane',
         );
+
+        // Conversion for Google Tag Manager (no personal details).
+        Tracking::flash('inquiry_submit', [
+            'form_name' => 'trip_request',
+            'trip_name' => $tripRequest->trip,
+            'travellers' => $tripRequest->adults + (int) $tripRequest->children,
+        ]);
 
         return $this->success($tripRequest->name);
     }
