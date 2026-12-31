@@ -191,4 +191,33 @@ class VisitorLogTest extends TestCase
             ->call('save')
             ->assertHasFormErrors(['social.instagram']);
     }
+
+    public function test_visitor_activity_can_be_reset_to_zero(): void
+    {
+        $this->withHeaders(['User-Agent' => self::BROWSER])->get('/')->assertOk();
+        $this->withHeaders(['User-Agent' => self::BROWSER])->get('/safaris')->assertOk();
+        $this->assertSame(2, PageView::count());
+
+        $this->artisan('analytics:reset', ['--force' => true])->assertSuccessful();
+        $this->assertSame(0, PageView::count());
+
+        $this->artisan('analytics:reset', ['--force' => true])
+            ->expectsOutput('Visitor activity is already empty.')
+            ->assertSuccessful();
+    }
+
+    public function test_real_visitor_ip_is_used_behind_cloudflare(): void
+    {
+        $this->app['router']->get('/__ip', fn (\Illuminate\Http\Request $r) => $r->ip());
+
+        // Through a Cloudflare address: the visitor's address from X-Forwarded-For.
+        $this->withServerVariables(['REMOTE_ADDR' => '172.70.1.10'])
+            ->withHeaders(['X-Forwarded-For' => '41.59.10.20'])
+            ->get('/__ip')->assertSeeText('41.59.10.20');
+
+        // From anywhere else the header is ignored, so it can't be faked.
+        $this->withServerVariables(['REMOTE_ADDR' => '8.8.8.8'])
+            ->withHeaders(['X-Forwarded-For' => '41.59.10.20'])
+            ->get('/__ip')->assertSeeText('8.8.8.8');
+    }
 }

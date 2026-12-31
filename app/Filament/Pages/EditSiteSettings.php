@@ -7,6 +7,7 @@ use App\Support\BankDetails;
 use App\Support\BookingEmails;
 use App\Support\ContactDetails;
 use App\Support\SocialLinks;
+use App\Support\Tracking;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater;
@@ -57,6 +58,7 @@ class EditSiteSettings extends Page
             'contact' => ContactDetails::current(),
             'social' => SocialLinks::urls(),
             'booking' => ['emails' => BookingEmails::saved()],
+            'tracking' => ['gtm_id' => Tracking::saved() ?? config('seo.gtm_id')],
             'bank' => [
                 'accounts' => array_values((array) ($bank['accounts'] ?? [])),
                 'note' => $bank['note'] ?? 'Please use the quotation reference as the payment reference. International transfer charges are paid by the sender.',
@@ -127,6 +129,23 @@ class EditSiteSettings extends Page
                                 ->action(fn () => $this->sendTestEmail()),
                         ]),
                     ]),
+                Section::make('Marketing & tracking')
+                    ->description('Google Tag Manager is loaded on every page of the website (not the admin). Set up Google Analytics 4 and other marketing tags inside Tag Manager, not here, so nothing is counted twice.')
+                    ->icon(Heroicon::OutlinedChartBar)
+                    ->statePath('tracking')
+                    ->schema([
+                        TextInput::make('gtm_id')
+                            ->label('Google Tag Manager container ID')
+                            ->placeholder('GTM-XXXXXXX')
+                            ->maxLength(20)
+                            ->rule(fn () => function (string $attribute, mixed $value, \Closure $fail) {
+                                if (filled($value) && ! preg_match(Tracking::GTM_PATTERN, trim((string) $value))) {
+                                    $fail('Use the container ID from Tag Manager, e.g. GTM-ABC1234 (it starts with GTM-; a G-… ID is the GA4 one).');
+                                }
+                            })
+                            ->dehydrateStateUsing(fn (?string $state) => filled($state) ? strtoupper(trim($state)) : null)
+                            ->helperText('Shown at the top of Tag Manager, next to the container name. Leave empty to switch tracking off. Events sent: inquiry_submit, view_package, whatsapp_click, email_click, phone_click, booking_click.'),
+                    ]),
                 Section::make('Social media')
                     ->description('Your official accounts. Icons appear in the website footer, the contact page and the mobile menu. Leave a field empty to hide that network.')
                     ->statePath('social')
@@ -189,6 +208,7 @@ class EditSiteSettings extends Page
         SiteSetting::put(BookingEmails::KEY, [
             'emails' => array_values(array_unique(array_map(fn ($email) => strtolower(trim($email)), $state['booking']['emails'] ?? []))),
         ]);
+        SiteSetting::put(Tracking::KEY, ['gtm_id' => $state['tracking']['gtm_id'] ?? null]);
         SiteSetting::put(BankDetails::KEY, [
             'accounts' => array_values($state['bank']['accounts'] ?? []),
             'note' => $state['bank']['note'] ?? null,

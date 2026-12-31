@@ -9,6 +9,7 @@ use App\Models\Quote;
 use App\Support\AdminAlerts;
 use App\Support\BookingEmails;
 use App\Support\QuotePdf;
+use App\Support\Tracking;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -80,6 +81,16 @@ class QuoteController extends Controller
             QuoteResource::getUrl('edit', ['record' => $quote], panel: 'admin'),
             'heroicon-o-document-currency-dollar',
         );
+
+        // Conversion for Google Tag Manager (no personal details).
+        Tracking::flash('inquiry_submit', [
+            'form_name' => 'instant_quote',
+            'trip_name' => $package->title,
+            'package_id' => $package->id,
+            'travellers' => $adults + $children,
+            'value' => $quote->total,
+            'currency' => config('seo.currency', 'USD'),
+        ]);
 
         return redirect()->to($back)->with('instant_quote', [
             'reference' => $quote->reference,

@@ -94,7 +94,7 @@ class SeoTest extends TestCase
 
         $this->assertSame('Shanyangi Adventures', $business['name']);
         $this->assertSame(self::MAIN.'/', $business['url']);
-        $this->assertSame(self::MAIN.'/images/logo/shanyangi-badge.png', $business['logo']);
+        $this->assertSame(self::MAIN.'/images/logo/shanyangi-logo.png', $business['logo']);
         $this->assertSame('+255 787 156 775', $business['telephone']);
         $this->assertSame('info@example.com', $business['email']);
         $this->assertSame('Arusha, Tanzania', $business['address']['streetAddress']);

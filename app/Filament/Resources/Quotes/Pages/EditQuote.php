@@ -18,6 +18,8 @@ class EditQuote extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            QuoteResource::convertToInvoiceAction(),
+            QuoteResource::viewInvoiceAction(),
             QuoteResource::downloadAction(),
             QuoteResource::emailAction(),
             DeleteAction::make(),

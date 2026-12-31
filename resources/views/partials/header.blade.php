@@ -112,10 +112,9 @@
             <div class="hidden items-center gap-3 lg:flex">
                 <details class="notranslate relative" translate="no" data-dropdown>
                     <summary class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white/85 px-4 py-2 text-sm font-semibold text-slate-900 ring-1 ring-slate-900/15 transition hover:bg-white" aria-label="Language">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>
-                        </svg>
+                        @foreach ($languages as $code => $name)
+                            <x-flag :code="$code" data-flag-for="{{ $code }}" :hidden="$code !== $sourceLang" />
+                        @endforeach
                         <span data-current-lang>{{ $langLabel($sourceLang) }}</span>
                         <svg class="tm-lang-caret h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                             <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd"/>
@@ -125,8 +124,9 @@
                         <div class="grid gap-1 p-2">
                             @foreach ($languages as $code => $name)
                                 <button type="button" class="tm-lang-option" data-lang="{{ $code }}" aria-pressed="{{ $code === $sourceLang ? 'true' : 'false' }}">
-                                    <span class="w-6 text-xs font-bold text-tm-brown">{{ $langLabel($code) }}</span>
+                                    <x-flag :code="$code" />
                                     <span class="flex-1">{{ $name }}</span>
+                                    <span class="tm-lang-code">{{ $langLabel($code) }}</span>
                                 </button>
                             @endforeach
                         </div>
@@ -189,10 +189,9 @@
             <details class="notranslate" translate="no" data-dropdown>
                 <summary class="inline-flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl bg-white px-3 py-3 text-sm font-semibold text-slate-900 ring-1 ring-slate-900/10 hover:bg-slate-50" aria-label="Language">
                     <span class="inline-flex items-center gap-2">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/>
-                        </svg>
+                        @foreach ($languages as $code => $name)
+                            <x-flag :code="$code" data-flag-for="{{ $code }}" :hidden="$code !== $sourceLang" />
+                        @endforeach
                         <span data-current-lang>{{ $langLabel($sourceLang) }}</span>
                     </span>
                     <svg class="tm-lang-caret h-4 w-4 transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -202,8 +201,9 @@
                 <div class="mt-2 grid gap-1 rounded-2xl bg-white p-2 ring-1 ring-slate-900/10">
                     @foreach ($languages as $code => $name)
                         <button type="button" class="tm-lang-option" data-lang="{{ $code }}" aria-pressed="{{ $code === $sourceLang ? 'true' : 'false' }}">
-                            <span class="w-6 text-xs font-bold text-tm-brown">{{ $langLabel($code) }}</span>
+                            <x-flag :code="$code" />
                             <span class="flex-1">{{ $name }}</span>
+                            <span class="tm-lang-code">{{ $langLabel($code) }}</span>
                         </button>
                     @endforeach
                 </div>

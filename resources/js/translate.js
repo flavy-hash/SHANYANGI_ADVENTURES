@@ -38,6 +38,7 @@ const label = (lang) => lang.split('-')[0].toUpperCase();
 
 const syncMenus = (lang) => {
     document.querySelectorAll('[data-current-lang]').forEach((el) => { el.textContent = label(lang); });
+    document.querySelectorAll('[data-flag-for]').forEach((el) => { el.toggleAttribute('hidden', el.dataset.flagFor !== lang); });
     document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
     });

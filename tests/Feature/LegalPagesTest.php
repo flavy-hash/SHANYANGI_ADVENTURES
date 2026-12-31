@@ -76,7 +76,7 @@ class LegalPagesTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertSame(now()->toDateString(), LegalPages::updatedOn('refund')->toDateString());
-        $this->assertSame(LegalPages::DEFAULT_UPDATED, LegalPages::updatedOn('privacy')->toDateString()); // untouched pages keep their date
+        $this->assertSame(LegalPages::UPDATED['privacy'], LegalPages::updatedOn('privacy')->toDateString()); // untouched pages keep their date
 
         $this->get(route('legal.refund'))
             ->assertSee('Group bookings')

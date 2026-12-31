@@ -23,12 +23,17 @@ return [
 
     'bing_verification' => env('BING_SITE_VERIFICATION'),
 
+    // Google Tag Manager container (e.g. GTM-ABC1234). The admin setting (Site settings →
+    // Marketing & tracking) takes over once saved. GA4 is configured inside Tag Manager.
+    // Set GOOGLE_TAG_MANAGER_ID= (empty) in a local .env to keep test visits out of the statistics.
+    'gtm_id' => env('GOOGLE_TAG_MANAGER_ID', 'GTM-52VFGRTC'),
+
     // Shared link preview (Facebook, WhatsApp, X…) when a page has no public photo of its own.
     // Must be a public file: protected media links only work inside a visitor's session.
     'default_image' => 'images/share/shanyangi-share.jpg',
 
     // Business logo in structured data (square or wide, public file).
-    'logo' => 'images/logo/shanyangi-badge.png',
+    'logo' => 'images/logo/shanyangi-logo.png',
 
     // ISO code for prices in structured data (config('packages.currency') is the symbol shown).
     'currency' => env('SEO_CURRENCY', 'USD'),

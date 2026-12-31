@@ -120,6 +120,9 @@
                 <li><a href="{{ route('legal.privacy') }}">Privacy Policy</a></li>
                 <li><a href="{{ route('legal.terms') }}">Terms &amp; Conditions</a></li>
                 <li><a href="{{ route('legal.refund') }}">Refund Policy</a></li>
+                @if (\App\Support\Tracking::gtmId())
+                    <li><a href="{{ route('legal.privacy') }}#cookies-and-similar-technology" data-cookie-settings>Cookie settings</a></li>
+                @endif
             </ul>
         </div>
     </div>

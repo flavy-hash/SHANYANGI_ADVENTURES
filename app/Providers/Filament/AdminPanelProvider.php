@@ -38,9 +38,9 @@ class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->login()
             ->brandName('Shanyangi Adventures')
-            ->brandLogo(asset('images/logo/shanyangi-badge.webp'))
-            ->darkModeBrandLogo(asset('images/logo/shanyangi-badge.webp'))
-            ->brandLogoHeight('3.25rem')
+            ->brandLogo(asset('images/logo/shanyangi-logo.webp'))
+            ->darkModeBrandLogo(asset('images/logo/shanyangi-logo-light.webp'))
+            ->brandLogoHeight('2.75rem')
             ->favicon(asset('favicon-32.png'))
             ->colors([
                 'primary' => Color::hex('#6a4211'),
