@@ -27,11 +27,16 @@ To understand which pages and tours are popular, we keep a simple, anonymous vis
 
 ## Cookies and similar technology
 
-We do not use advertising or tracking cookies. This website uses only:
+This website uses:
 
 - **essential cookies** that keep your session and protect our forms from misuse (they are needed for the site to work);
+- a **cookie-choice cookie** that remembers whether you accepted or rejected optional cookies, for 6 months;
+- **analytics cookies** (Google Analytics, through Google Tag Manager), **only if you accept them** in our cookie banner. They show us, in summary form, which pages are visited and which buttons are used, such as enquiries and WhatsApp or phone clicks;
+- **marketing cookies** (Google), **only if you accept them**, to measure whether our adverts lead to enquiries.
 - a **language cookie** set only if you choose a language from our language menu, so the next page is translated too;
 - a **chat key** stored in your browser (local storage) when you start a live chat, so you can continue the same conversation on another page. Clearing your browser data removes it.
+
+You can change your choice at any time with the **Cookie settings** link at the bottom of every page. If you reject optional cookies, Google receives only basic, cookieless signals (for example that a page was viewed), without identifiers.
 
 ## How we use your information
 
@@ -48,6 +53,7 @@ We never sell your personal information.
 
 Some parts of the website load content from other companies. Your browser then connects to them directly and they receive your internet address:
 
+- **Google Tag Manager and Google Analytics** (Google), which measure how the website is used. Analytics and marketing cookies are set only with your consent. We never send Google your name, email address or phone number;
 - **Google Translate**, loaded only when you choose a language from our menu;
 - **map tiles** (OpenStreetMap, or Mapbox if enabled) when you view a route map on a package page;
 - **image servers** that deliver some of the photos on our pages;
