@@ -28,7 +28,7 @@
 
     <div class="tm-home-hero-inner tm-container">
         <div class="tm-home-hero-content mx-auto max-w-3xl text-center text-white">
-            <h1 class="tm-home-hero-title text-3xl font-semibold tracking-tight sm:text-5xl">
+            <h1 class="tm-home-hero-title text-3xl font-semibold tracking-normal sm:text-5xl">
                 {{-- Real (screen-reader + Google Translate) copy; the typewriter re-reads it each cycle so it animates in the chosen language. --}}
                 @foreach ($phrases as $phrase)
                     <span class="sr-only" data-hero-phrase>{{ $phrase }}.</span>
