@@ -2,18 +2,25 @@
 
 namespace App\Support;
 
+use App\Models\Invoice;
 use App\Models\Package;
 use App\Models\Quote;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 /**
- * Renders quotations as PDF and builds price lines from a package.
+ * Renders quotations and invoices as PDF and builds price lines from a package.
  */
 class QuotePdf
 {
-    public static function output(Quote $quote): string
+    /**
+     * The PDF of a quotation or an invoice (both use resources/views/pdf/quote.blade.php).
+     */
+    public static function output(Quote|Invoice $quote): string
     {
-        $quote->loadMissing('package');
+        $quote->loadMissing($quote instanceof Invoice ? ['package', 'quote'] : ['package']);
+
+        // dompdf caches the Cinzel font (resources/pdf/fonts) here; make sure the folder exists.
+        \Illuminate\Support\Facades\File::ensureDirectoryExists(storage_path('fonts'));
 
         return Pdf::loadView('pdf.quote', ['quote' => $quote])
             ->setPaper('a4')
