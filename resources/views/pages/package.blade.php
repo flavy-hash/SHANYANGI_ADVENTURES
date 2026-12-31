@@ -20,6 +20,10 @@
 @section('description', $package['summary'])
 @section('og_image', \App\Support\Seo::image($package->image))
 
+@push('datalayer')
+    {!! \App\Support\Tracking::push(\App\Support\Tracking::packageView($package)) !!}
+@endpush
+
 @push('head')
     <script type="application/ld+json">{!! \App\Support\Seo::json(\App\Support\Seo::trip($package)) !!}</script>
 @endpush
@@ -178,7 +182,7 @@
                 </div>
 
                 {{-- Price & booking card --}}
-                <aside class="tm-booking-card" aria-label="Price and booking">
+                <aside class="tm-booking-card" aria-label="Price and booking" data-track-package="{{ $package['title'] }}">
                     @if ($package['price'] ?? null)
                         <p class="tm-booking-from">From</p>
                         <p class="tm-booking-price">{{ $currency }}{{ number_format($package['price']) }}</p>
