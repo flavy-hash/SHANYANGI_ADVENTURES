@@ -9,10 +9,12 @@
     --font-sans: 'Afacad Flux', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --font-display: 'Fraunces', ui-serif, Georgia, serif;
+    /* Cinzel: Roman capitals like the logo's lettering. Headings, titles and prices only;
+       paragraphs stay in Afacad Flux for easy reading. */
+    --font-display: 'Cinzel', ui-serif, Georgia, serif;
 
-    /* Brand colours: chocolate, golden sun and cream paper (gold and cream also run through the
-       badge logo, public/images/logo/shanyangi-badge.webp). Text pairs meet WCAG AA contrast (amber on beige 4.6:1). */
+    /* Brand colours: chocolate, golden sun and cream paper (gold also runs through the logo,
+       public/images/logo/shanyangi-logo.webp). Text pairs meet WCAG AA contrast (amber on beige 4.6:1). */
     --color-tm-brown: #6a4211;    /* buttons, links, icons (white text on it: 8.8:1) */
     --color-tm-espresso: #3a2307; /* dark sections, footer, headings */
     --color-tm-amber: #9a5800;    /* small accent text: kickers, labels */
@@ -110,6 +112,9 @@ video,
     text-transform: uppercase;
 }
 
+/* Headings in Cinzel, like the logo; body text stays Afacad Flux. */
+h1, h2, h3, h4 { font-family: var(--font-display); }
+
 .tm-section-title {
     margin-top: 0.5rem;
     text-align: center;
@@ -117,7 +122,7 @@ video,
     font-size: 1.875rem;
     line-height: 1.2;
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.01em;
 }
 
 .tm-divider {
@@ -827,7 +832,7 @@ button.tm-booking-secondary { cursor: pointer; }
     color: var(--color-tm-espresso);
     font-size: 1.85rem;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.01em;
     line-height: 1.15;
 }
 
@@ -933,7 +938,7 @@ button.tm-booking-secondary { cursor: pointer; }
     color: var(--color-slate-900);
     font-size: 1.875rem;
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.01em;
     line-height: 1.2;
 }
 
@@ -1051,6 +1056,32 @@ button.tm-booking-secondary { cursor: pointer; }
 
 /* Social icons on light backgrounds (contact page, mobile menu) */
 .tm-social { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* Each network in its own official colour (footer, contact page, mobile menu): white symbol on
+   the brand colour. Declared before the layout rules below, which only set size and shape;
+   the brand rules win through their extra class. */
+.tm-social a[class^="tm-social-"] {
+    border-color: transparent;
+    color: #fff;
+    transition: transform 0.15s, filter 0.15s, box-shadow 0.15s;
+}
+.tm-social a[class^="tm-social-"]:hover {
+    border-color: transparent;
+    color: #fff;
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.18);
+}
+.tm-social a.tm-social-instagram,
+.tm-social a.tm-social-instagram:hover { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
+.tm-social a.tm-social-facebook,
+.tm-social a.tm-social-facebook:hover { background: #1877f2; }
+.tm-social a.tm-social-linkedin,
+.tm-social a.tm-social-linkedin:hover { background: #0a66c2; }
+.tm-social a.tm-social-tiktok,
+.tm-social a.tm-social-tiktok:hover { background: #010101; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28); }
+.tm-social a.tm-social-youtube,
+.tm-social a.tm-social-youtube:hover { background: #ff0000; }
 
 .tm-social-light a {
     display: grid;
@@ -1286,7 +1317,7 @@ a.tm-footer-partner:hover {
     margin-top: 0.5rem;
     font-size: clamp(2rem, 6vw, 3.25rem);
     font-weight: 600;
-    letter-spacing: -0.025em;
+    letter-spacing: 0.01em;
     line-height: 1.1;
     text-shadow: 0 2px 20px rgb(43 27 11 / 0.35);
 }
@@ -1540,7 +1571,7 @@ a.tm-footer-partner:hover {
     color: #fff;
     font-size: 1.6rem;
     font-weight: 600;
-    letter-spacing: -0.02em;
+    letter-spacing: 0.01em;
     line-height: 1.2;
 }
 
@@ -2602,12 +2633,19 @@ a.tm-contact-item:hover { border-color: rgb(106 66 17 / 0.3); background: rgb(24
     transition: filter 0.18s;
 }
 
-.tm-logo-img { display: block; width: auto; height: 4.25rem; max-width: none; }
+.tm-logo-img { display: block; width: auto; height: 4.6rem; max-width: none; }
+.tm-logo-on-dark { display: none; }
 
-/* Over the hero photo: a soft shadow lifts the badge off the picture. */
-.tm-header:not(.tm-header-scrolled) .tm-logo { filter: drop-shadow(0 2px 10px rgb(43 27 11 / 0.35)); }
+/* Over the hero photo (header not scrolled yet) and in the dark footer: cream lettering. */
+.tm-header:not(.tm-header-scrolled) .tm-logo { filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.7)) drop-shadow(0 2px 10px rgb(0 0 0 / 0.45)); }
 
-.tm-footer .tm-logo-img { height: 7.5rem; }
+.tm-header:not(.tm-header-scrolled) .tm-logo-on-light,
+.tm-footer .tm-logo-on-light { display: none; }
+
+.tm-header:not(.tm-header-scrolled) .tm-logo-on-dark,
+.tm-footer .tm-logo-on-dark { display: block; }
+
+.tm-footer .tm-logo-img { height: 6.5rem; }
 
 @media (max-width: 639px) {
     .tm-logo-img { height: 3.5rem; }
@@ -2868,6 +2906,24 @@ details[open] .tm-lang-caret { transform: rotate(180deg); }
 }
 
 .tm-lang-option:hover { background: var(--color-slate-50); }
+
+/* Language flags (components/flag.blade.php) */
+.tm-flag {
+    flex: none;
+    width: 1.6rem;
+    height: 1.1rem;
+    border-radius: 0.2rem;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px rgb(43 27 11 / 0.12);
+}
+.tm-flag[hidden] { display: none; }
+.tm-flag-globe { box-shadow: none; }
+.tm-lang-code {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--color-tm-brown);
+}
 
 .tm-lang-option[aria-pressed='true'] {
     background: var(--color-slate-100);
@@ -4198,3 +4254,90 @@ textarea.tm-chat-input { resize: none; }
 }
 
 .tm-price-range.is-loading { opacity: 0.7; }
+
+/* ------------------------------------------------------------------
+ | Cookie banner (partials/cookie-consent.blade.php, js/consent.js)
+ * ------------------------------------------------------------------ */
+
+.tm-consent {
+    position: fixed;
+    left: 50%;
+    bottom: 1rem;
+    z-index: 80; /* above the chat (70) and the WhatsApp button (60) */
+    width: min(46rem, calc(100% - 2rem));
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid rgb(246 166 35 / 0.35);
+    border-radius: 1.1rem;
+    background: var(--color-tm-espresso);
+    color: #f3e8d3;
+    box-shadow: 0 18px 50px rgb(20 12 4 / 0.35);
+    animation: tm-consent-in 0.35s ease-out;
+}
+.tm-consent[hidden] { display: none; }
+
+@keyframes tm-consent-in {
+    from { opacity: 0; transform: translate(-50%, 1rem); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.tm-consent-title {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.02em;
+}
+.tm-consent-text { margin-top: 0.35rem; font-size: 0.88rem; line-height: 1.55; color: #e8dcc6; }
+.tm-consent-text a { color: var(--color-tm-gold); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+
+.tm-consent-options { display: grid; gap: 0.5rem; margin-top: 0.9rem; }
+.tm-consent-options[hidden] { display: none; }
+.tm-consent-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.7rem;
+    background: rgb(255 255 255 / 0.06);
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #e8dcc6;
+    cursor: pointer;
+}
+.tm-consent-option strong { display: block; color: #fff; }
+.tm-consent-option input { margin-top: 0.2rem; width: 1.05rem; height: 1.05rem; accent-color: var(--color-tm-gold); flex: none; }
+.tm-consent-option input:disabled { opacity: 0.7; }
+
+.tm-consent-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.6rem; }
+.tm-consent-btn {
+    min-height: 2.6rem;
+    padding: 0.55rem 1.15rem;
+    border-radius: 9999px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.tm-consent-btn[hidden] { display: none; }
+.tm-consent-btn-ghost { color: #f3e8d3; text-decoration: underline; text-underline-offset: 3px; }
+.tm-consent-btn-ghost:hover { color: #fff; }
+.tm-consent-btn-outline { border: 1px solid rgb(243 232 211 / 0.55); color: #fff; }
+.tm-consent-btn-outline:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
+.tm-consent-btn-primary { background: var(--color-tm-gold); color: var(--color-tm-ink); }
+.tm-consent-btn-primary:hover { background: #ffb940; }
+
+/* Phones: sit above the bottom bar; equal-width Reject / Accept buttons. */
+@media (max-width: 1023px) {
+    .tm-consent { bottom: calc(64px + 0.6rem + env(safe-area-inset-bottom)); max-height: calc(100dvh - 64px - 2rem); overflow-y: auto; }
+}
+@media (max-width: 639px) {
+    .tm-consent { padding: 1rem; gap: 0.8rem; }
+    .tm-consent-text { font-size: 0.82rem; }
+    .tm-consent-actions { justify-content: stretch; }
+    .tm-consent-btn-outline, .tm-consent-btn-primary { flex: 1 1 40%; }
+    .tm-consent-btn-ghost { order: 3; flex-basis: 100%; min-height: 2rem; }
+}
