@@ -18,6 +18,7 @@ class QuotesTable
     public static function configure(Table $table): Table
     {
         return $table
+            ->modifyQueryUsing(fn (\Illuminate\Database\Eloquent\Builder $query) => $query->with(['package', 'invoice']))
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('reference')
@@ -56,6 +57,8 @@ class QuotesTable
                 QuoteResource::downloadAction()->iconButton()->tooltip('Download PDF'),
                 ActionGroup::make([
                     EditAction::make(),
+                    QuoteResource::convertToInvoiceAction(),
+                    QuoteResource::viewInvoiceAction(),
                     QuoteResource::emailAction(),
                     DeleteAction::make(),
                 ]),
