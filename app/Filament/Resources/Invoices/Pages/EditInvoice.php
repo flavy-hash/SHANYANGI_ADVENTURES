@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Filament\Resources\Invoices\Pages;
+
+use App\Filament\Resources\Invoices\InvoiceResource;
+use Filament\Actions\DeleteAction;
+use Filament\Resources\Pages\EditRecord;
+
+class EditInvoice extends EditRecord
+{
+    protected static string $resource = InvoiceResource::class;
+
+    public function getTitle(): string
+    {
+        return 'Invoice '.$this->getRecord()->reference;
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            InvoiceResource::downloadAction(),
+            InvoiceResource::recordPaymentAction(),
+            InvoiceResource::emailAction(),
+            DeleteAction::make(),
+        ];
+    }
+}
