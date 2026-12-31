@@ -28,7 +28,7 @@ class LegalPages
     public const DEFAULT_UPDATED = '2026-10-12';
 
     /** Pages whose default text changed later than DEFAULT_UPDATED. */
-    public const UPDATED = ['terms' => '2026-10-17', 'refund' => '2026-10-17'];
+    public const UPDATED = ['terms' => '2026-10-17', 'refund' => '2026-10-17', 'privacy' => '2026-12-23'];
 
     public static function defaultBody(string $page): string
     {
